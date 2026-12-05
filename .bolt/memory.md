@@ -20,14 +20,18 @@
 ## Decisions, constraints & rationale
 
 - Download button now points to a **Google Drive DMG link** (`https://drive.google.com/file/d/18oSlS00bFlktgeBYigs5LsMM_6G-zFlK/view?usp=sharing`), not GitHub Releases.
-- Removed the `download` attribute from the link: it's ignored cross-origin; users open Drive in a new tab and click Drive's download button.
-- Download link and version live in `src/site.config.ts` — single source of truth for release updates.
-- Possible future move to GitHub Releases for single-click downloads; config comments note this.
+- Removed the `download` attribute from the link: ignored cross-origin; users open Drive in a new tab and download there.
+- Download link and version live in `src/site.config.ts` — single source of truth for release updates (comments document GitHub Releases URL format).
+- **Publishing:** set up GitHub Pages via GitHub Actions workflow; build uses relative base paths so the site works under the project subpath (`username.github.io/<repo>/`). User was given step-by-step git init/push instructions and told to set Pages source to "GitHub Actions" (one-time). Live at `https://USERNAME.github.io/collider-studio/` after first green Actions run.
+- Planned distribution path: attach DMG to a GitHub Release (tag `v1.0`), optionally switch download link from Drive to that release asset.
+- Optional custom domain support via Pages settings + DNS record (explained to user, not yet configured).
 - Stack: Vite + React, Tailwind, lucide-react; modules imported via `@/` alias (per `.bolt/prompt`, not restated here).
 - Changes verified with build + type check before delivery.
 
 ## Open questions & assumptions
 
-- Assumed the Drive link is the intended public distribution channel; user may switch to GitHub Releases later.
-- Version number on the site may need manual sync when a new DMG is released (currently driven via `src/site.config.ts`).
-- No known details yet on analytics needs, pricing/download metrics, or additional pages.
+- Assumed Drive link is the current distribution channel; GitHub Releases migration is planned but not yet done by user.
+- Version number needs manual sync via `src/site.config.ts` on each release.
+- Repo name assumed to be `collider-studio` / username placeholder; actual repo/username unconfirmed.
+- Custom domain not yet set up; may be added later.
+- No known details yet on analytics needs or additional pages.
